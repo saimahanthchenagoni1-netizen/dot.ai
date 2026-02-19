@@ -1,7 +1,7 @@
 
 import React, { useRef, useEffect } from 'react';
-import { Message } from '../types';
-import { UserIcon } from './Icons';
+import { Message } from '../types.ts';
+import { UserIcon } from './Icons.tsx';
 
 interface ChatWindowProps {
   messages: Message[];
@@ -18,7 +18,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ messages, isStreaming, userName
 
   if (messages.length === 0) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center text-center p-8 animate-in fade-in duration-1000">
+      <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
         <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-8 dot-logo-glow">
           <div className="w-2.5 h-2.5 bg-black rounded-full"></div>
         </div>

@@ -1,11 +1,11 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import Sidebar from './components/Sidebar';
-import ChatWindow from './components/ChatWindow';
-import ChatInput from './components/ChatInput';
-import { MenuIcon, PlusIcon } from './components/Icons';
-import { ChatThread, Message } from './types';
-import { streamChatResponse } from './services/geminiService';
+import Sidebar from './components/Sidebar.tsx';
+import ChatWindow from './components/ChatWindow.tsx';
+import ChatInput from './components/ChatInput.tsx';
+import { MenuIcon, PlusIcon } from './components/Icons.tsx';
+import { ChatThread, Message } from './types.ts';
+import { streamChatResponse } from './services/geminiService.ts';
 
 const App: React.FC = () => {
   const [threads, setThreads] = useState<ChatThread[]>([]);
@@ -26,9 +26,13 @@ const App: React.FC = () => {
     }
 
     if (savedThreads) {
-      const parsed = JSON.parse(savedThreads);
-      setThreads(parsed);
-      if (parsed.length > 0) setActiveThreadId(parsed[0].id);
+      try {
+        const parsed = JSON.parse(savedThreads);
+        setThreads(parsed);
+        if (parsed.length > 0) setActiveThreadId(parsed[0].id);
+      } catch (e) {
+        console.error("Failed to parse threads", e);
+      }
     }
   }, []);
 
@@ -140,7 +144,7 @@ const App: React.FC = () => {
   if (showOnboarding) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020202]">
-        <div className="w-full max-w-sm p-8 text-center animate-in">
+        <div className="w-full max-w-sm p-8 text-center">
           <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center mb-10 mx-auto dot-logo-glow">
             <div className="w-2.5 h-2.5 bg-black rounded-full"></div>
           </div>

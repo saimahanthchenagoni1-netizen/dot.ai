@@ -1,7 +1,7 @@
 
 import React from 'react';
-import { PlusIcon, ChatIcon, TrashIcon, SidebarIcon } from './Icons';
-import { ChatThread } from '../types';
+import { PlusIcon, ChatIcon, TrashIcon, SidebarIcon } from './Icons.tsx';
+import { ChatThread } from '../types.ts';
 
 interface SidebarProps {
   threads: ChatThread[];
@@ -93,8 +93,6 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
         ))}
       </div>
-      
-      {/* Footer plan section removed as requested */}
     </aside>
   );
 };

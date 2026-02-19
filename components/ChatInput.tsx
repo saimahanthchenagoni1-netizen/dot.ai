@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { SendIcon, MicIcon, AttachIcon } from './Icons';
+import { SendIcon, MicIcon, AttachIcon } from './Icons.tsx';
 
 interface ChatInputProps {
   onSendMessage: (content: string) => void;
@@ -13,10 +13,9 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, isLoading }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Dynamic height adjustment without scroll leakage
   useEffect(() => {
     if (textareaRef.current) {
-      textareaRef.current.style.height = '44px'; // Base height
+      textareaRef.current.style.height = '44px';
       const scrollHeight = textareaRef.current.scrollHeight;
       if (scrollHeight > 44) {
         textareaRef.current.style.height = `${Math.min(scrollHeight, 200)}px`;
@@ -79,8 +78,6 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, isLoading }) => {
   return (
     <div className="max-w-4xl mx-auto w-full px-4 pb-8 pt-2">
       <div className="relative flex flex-col items-center">
-        
-        {/* Hidden File Input */}
         <input 
           type="file" 
           ref={fileInputRef} 
@@ -90,12 +87,9 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, isLoading }) => {
         />
 
         <div className="w-full relative group">
-          {/* Subtle Outer Glow */}
           <div className="absolute -inset-[1px] bg-white/5 rounded-[28px] opacity-0 group-focus-within:opacity-100 transition duration-500"></div>
           
           <div className="relative bg-zinc-900/60 backdrop-blur-3xl border border-zinc-800/80 rounded-[26px] flex items-end p-1.5 transition-all group-focus-within:border-zinc-700/50">
-            
-            {/* Action Group: Left */}
             <div className="flex items-center pl-1 h-[44px]">
               <button 
                 onClick={handleAttachClick}
@@ -118,7 +112,6 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, isLoading }) => {
               </button>
             </div>
             
-            {/* Main Input Area */}
             <textarea
               ref={textareaRef}
               rows={1}
@@ -129,7 +122,6 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, isLoading }) => {
               className="flex-1 bg-transparent border-none focus:ring-0 text-zinc-100 py-[11px] px-3 resize-none text-[16px] placeholder-zinc-500 min-h-[44px] max-h-[200px] leading-snug overflow-hidden"
             />
 
-            {/* Send Button */}
             <div className="pr-1 h-[44px] flex items-center">
               <button 
                 onClick={handleSend}
