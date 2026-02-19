@@ -1,0 +1,8 @@
+{
+  "name": "dot.",
+  "description": "A minimalist, high-performance AI chatbot interface powered by Gemini, designed for seamless reasoning and beautiful interactions.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
